@@ -1,0 +1,245 @@
+/* Variables de Colores Pastel */
+:root {
+    --color-fondo: #FFF0E0; /* Color Piel Pastel Claro */
+    --color-principal: #B3EBB8; /* Verde Pastel Principal (Destacado) */
+    --color-acento: #8ECFC4; /* Verde/Azul Pastel de Apoyo */
+    --color-texto: #2F4F4F; /* Gris oscuro para buena legibilidad */
+    --color-sidebar: #FAEBD7; /* Tono más claro para la barra lateral */
+}
+
+/* Estilos Generales y Reseteo */
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    display: flex; /* Habilita el diseño de barra lateral/contenido */
+    min-height: 100vh;
+}
+
+/* --- Estilos de la Barra de Navegación Lateral (Sidebar) --- */
+.sidebar {
+    width: 250px;
+    background-color: var(--color-sidebar); /* Fondo pastel más suave */
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: var(--color-texto);
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: var(--color-principal); /* Verde Pastel al pasar el ratón */
+    color: var(--color-texto);
+    font-weight: 500;
+}
+
+/* --- Estilos del Contenido Principal (Dashboard) --- */
+.dashboard-content {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    padding: 30px;
+}
+
+/* Encabezado */
+header {
+    margin-bottom: 30px;
+    padding: 20px 0;
+    border-bottom: 3px solid var(--color-principal);
+}
+
+header h1 {
+    font-size: 2.2em;
+    margin-top: 0;
+}
+
+/* Estilo de las Secciones/Tarjetas */
+.dashboard-section {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-section h2 {
+    color: var(--color-acento);
+    border-bottom: 1px solid var(--color-fondo);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- Estilos Específicos de Planes y Horarios --- */
+.plan-detail h3 {
+    color: var(--color-texto);
+    background-color: var(--color-principal);
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.schedule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.day-card, .meal-card {
+    background-color: #F8F8F8;
+    padding: 15px;
+    border-radius: 10px;
+    flex: 1 1 200px; /* Tamaño flexible para elementos del plan */
+    border-left: 4px solid var(--color-acento);
+}
+
+.inactive {
+    background-color: var(--color-fondo);
+    opacity: 0.8;
+    font-style: italic;
+    border-left: 4px solid #D3D3D3;
+}
+
+/* --- Estilos de Botones --- */
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--color-principal);
+    color: var(--color-texto);
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background-color: #98D49E; /* Tono un poco más oscuro */
+}
+
+.btn-secondary {
+    background-color: var(--color-acento);
+    color: #FFFFFF;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    background-color: #79B0A6;
+}
+
+/* --- Estilos de Progreso (Gráfico Simulado) --- */
+.progress-chart {
+    display: flex;
+    align-items: flex-end;
+    height: 150px;
+    border-bottom: 1px solid var(--color-texto);
+    padding-top: 10px;
+    gap: 5px;
+}
+
+.bar {
+    width: 15%;
+    background-color: var(--color-principal);
+    margin: 0 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    color: var(--color-texto);
+    font-weight: 700;
+    border-radius: 5px 5px 0 0;
+    padding-bottom: 5px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.summary {
+    margin-top: 20px;
+    background-color: var(--color-fondo);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed var(--color-acento);
+}
+
+/* --- Adaptación Responsiva (para móviles) --- */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .sidebar li {
+        flex-grow: 1;
+        text-align: center;
+        margin: 5px;
+    }
+    .dashboard-content {
+        padding: 20px;
+    }
+}
+/* --- Nuevos Estilos para Interacción JS --- */
+
+/* Estilo para el enlace de navegación activo */
+.sidebar a.active {
+    background-color: var(--color-principal); /* Destaca la sección actual */
+    font-weight: 700;
+}
+
+/* Estilo para los elementos del plan de ejercicio (interactivos) */
+.exercise-item {
+    cursor: pointer; /* Indica que se puede hacer clic */
+    transition: background-color 0.3s, opacity 0.3s;
+    background-color: #F0FFF0; /* Un verde muy sutil para tareas pendientes */
+    border-left: 4px solid var(--color-principal);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.exercise-item:hover {
+    background-color: #E0FFE0; /* Efecto hover */
+}
+
+/* Estilo para las tareas completadas */
+.exercise-item.completed {
+    background-color: #D4F7D4; /* Verde más marcado */
+    opacity: 0.7;
+    text-decoration: line-through; /* Tacha el texto */
+    border-left: 4px solid var(--color-acento);
+}
+
+.exercise-item.completed span {
+    font-weight: bold;
+}
